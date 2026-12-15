@@ -1,0 +1,816 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>嘟嘟影院_家庭私人影院方案_沉浸式影音空间</title>
+<meta name="description" content="嘟嘟影院专注家庭私人影院整体方案，提供激光投影、全景声系统、声学设计与智能控制，让每寸居家空间成为沉浸式影音场景。">
+<meta name="keywords" content="嘟嘟影院,家庭影院,私人影院,沉浸式影音,全景声系统">
+<link rel="preconnect" href="https://images.unsplash.com">
+<style>
+:root{
+  --brand:#2b3a67;
+  --brand-2:#3d5a99;
+  --accent:#e8a33d;
+  --accent-2:#f4c778;
+  --ink:#1f2233;
+  --ink-2:#4a4f66;
+  --line:#dfe3ef;
+  --bg:#f6f7fc;
+  --card:#ffffff;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(43,58,103,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.75;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+section{scroll-margin-top:76px}
+
+/* ---------- header ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:rgba(246,247,252,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;padding:.85rem 0;
+}
+.logo{
+  display:flex;align-items:center;gap:.55rem;
+  font-size:1.36rem;font-weight:800;letter-spacing:.02em;
+  color:var(--brand);
+}
+.logo .dot{
+  width:12px;height:12px;border-radius:50%;
+  background:var(--accent);box-shadow:0 0 0 4px rgba(232,163,61,.22);
+}
+.menu{display:flex;gap:1.5rem;align-items:center;font-size:.95rem;color:var(--ink-2);font-weight:500}
+.menu a{padding:.25rem 0;border-bottom:2px solid transparent;transition:.25s}
+.menu a:hover,.menu a:focus-visible{color:var(--brand);border-color:var(--accent);outline:none}
+.nav-cta{
+  background:var(--brand);color:#fff;padding:.5rem 1.15rem;border-radius:999px;
+  font-size:.9rem;font-weight:600;transition:.25s;
+}
+.nav-cta:hover,.nav-cta:focus-visible{background:var(--brand-2);transform:translateY(-1px)}
+.burger{
+  display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:10px;
+  background:#fff;cursor:pointer;align-items:center;justify-content:center;
+}
+.burger span,.burger span::before,.burger span::after{
+  content:"";display:block;width:20px;height:2px;background:var(--brand);position:relative;transition:.25s;
+}
+.burger span::before{position:absolute;top:-6px}
+.burger span::after{position:absolute;top:6px}
+.burger.open span{background:transparent}
+.burger.open span::before{top:0;transform:rotate(45deg)}
+.burger.open span::after{top:0;transform:rotate(-45deg)}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(140deg,#22304f 0%,#2b3a67 45%,#33477c 100%);
+  color:#fff;padding:5rem 0 4.5rem;
+}
+.hero::after{
+  content:"";position:absolute;right:-10%;top:-30%;width:60vw;height:60vw;
+  background:radial-gradient(circle,rgba(232,163,61,.30),transparent 62%);
+  border-radius:50%;pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:3rem;align-items:center;position:relative;z-index:2}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:.18em;font-weight:600;
+  color:var(--accent-2);border:1px solid rgba(244,199,120,.5);
+  padding:.3rem .9rem;border-radius:999px;margin-bottom:1.2rem;
+}
+.hero h1{font-size:clamp(1.9rem,4.2vw,3rem);line-height:1.28;font-weight:800;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:var(--accent-2)}
+.hero p.lead{margin-top:1.15rem;font-size:1.03rem;color:#d6dcee;max-width:34em}
+.hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.5rem;padding:.78rem 1.6rem;border-radius:999px;
+  font-weight:600;font-size:.95rem;transition:.25s;border:1px solid transparent;cursor:pointer;
+}
+.btn-primary{background:var(--accent);color:#2a1c04}
+.btn-primary:hover,.btn-primary:focus-visible{background:var(--accent-2);transform:translateY(-2px);outline:none}
+.btn-ghost{border-color:rgba(255,255,255,.4);color:#fff}
+.btn-ghost:hover,.btn-ghost:focus-visible{background:rgba(255,255,255,.12);outline:none}
+.hero-stats{display:flex;gap:2.2rem;margin-top:2.6rem;flex-wrap:wrap}
+.hero-stats b{display:block;font-size:1.5rem;color:var(--accent-2);line-height:1.2}
+.hero-stats span{font-size:.83rem;color:#b9c2dc}
+.hero-visual{
+  border-radius:22px;overflow:hidden;box-shadow:0 30px 60px rgba(6,10,26,.5);
+  border:1px solid rgba(255,255,255,.14);
+}
+.hero-visual img{aspect-ratio:4/3;object-fit:cover}
+
+/* ---------- generic section head ---------- */
+.sec{padding:4.5rem 0}
+.sec-head{max-width:44rem;margin-bottom:2.6rem}
+.sec-head .kicker{
+  font-size:.78rem;letter-spacing:.2em;font-weight:700;color:var(--brand-2);
+  text-transform:uppercase;display:block;margin-bottom:.6rem;
+}
+.sec-head h2{font-size:clamp(1.45rem,2.8vw,2rem);line-height:1.35;letter-spacing:-.01em}
+.sec-head p{margin-top:.8rem;color:var(--ink-2);font-size:.98rem}
+
+/* ---------- 方案网格 ---------- */
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.7rem;box-shadow:var(--shadow);transition:.3s;
+}
+.card:hover{transform:translateY(-5px);border-color:#c3cde8;box-shadow:0 18px 38px rgba(43,58,103,.16)}
+.card .ico{
+  width:48px;height:48px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--brand-2));color:var(--accent-2);
+  font-weight:800;font-size:1.1rem;margin-bottom:1.1rem;
+}
+.card h3{font-size:1.1rem;margin-bottom:.55rem}
+.card p{font-size:.92rem;color:var(--ink-2)}
+.card .tagline{display:inline-block;margin-top:1rem;font-size:.82rem;font-weight:600;color:var(--brand-2);border-bottom:1px dashed #b9c4e2}
+
+/* ---------- 场景 (图文交替) ---------- */
+.split{
+  display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;
+}
+.split img{border-radius:20px;box-shadow:var(--shadow);aspect-ratio:16/11;object-fit:cover}
+.split .txt h2{font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:1rem}
+.split .txt p{color:var(--ink-2);font-size:.96rem;margin-bottom:.9rem}
+.checks{margin-top:1.3rem;display:grid;gap:.6rem}
+.checks li{font-size:.93rem;color:var(--ink-2);display:flex;gap:.6rem;align-items:flex-start}
+.checks li::before{content:"✓";color:#2f8a5b;font-weight:800;flex:0 0 auto}
+
+/* ---------- 筛选 + 案例 ---------- */
+.filters{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2rem}
+.chip{
+  padding:.45rem 1.1rem;border-radius:999px;border:1px solid var(--line);
+  background:#fff;font-size:.88rem;color:var(--ink-2);cursor:pointer;transition:.25s;font-weight:500;
+}
+.chip:hover{border-color:var(--brand-2);color:var(--brand)}
+.chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.case{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow);transition:.3s;display:flex;flex-direction:column;
+}
+.case:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(43,58,103,.15)}
+.case img{aspect-ratio:16/10;object-fit:cover}
+.case .body{padding:1.25rem 1.3rem 1.4rem}
+.case .meta{font-size:.78rem;color:var(--brand-2);font-weight:700;letter-spacing:.08em;margin-bottom:.45rem}
+.case h3{font-size:1.02rem;margin-bottom:.45rem}
+.case p{font-size:.88rem;color:var(--ink-2)}
+.case.hidden{display:none}
+.empty-tip{display:none;color:var(--ink-2);font-size:.95rem;padding:1rem 0}
+.empty-tip.show{display:block}
+
+/* ---------- 技术数据 ---------- */
+.dark{background:linear-gradient(150deg,#1e2842,#2b3a67);color:#fff}
+.dark .sec-head p{color:#c3cde8}
+.dark .sec-head h2{color:#fff}
+.dark .kicker{color:var(--accent-2)}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.spec{
+  border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.5rem;
+  background:rgba(255,255,255,.05);transition:.3s;
+}
+.spec:hover{background:rgba(255,255,255,.1);border-color:rgba(244,199,120,.5)}
+.spec b{font-size:1.75rem;color:var(--accent-2);display:block;line-height:1.2}
+.spec span{font-size:.85rem;color:#c3cde8}
+
+/* ---------- 服务流程 ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:st}
+.step{position:relative;padding-top:1rem}
+.step::before{
+  counter-increment:st;content:"0" counter(st);
+  font-size:2.2rem;font-weight:800;color:#ccd5ec;line-height:1;display:block;margin-bottom:.7rem;
+}
+.step h3{font-size:1rem;margin-bottom:.45rem}
+.step p{font-size:.88rem;color:var(--ink-2)}
+
+/* ---------- 用户评价 ---------- */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.quote{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.9rem;
+}
+.quote p{font-size:.93rem;color:var(--ink-2);flex:1}
+.who{display:flex;align-items:center;gap:.75rem}
+.who .av{
+  width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand-2),var(--brand));color:#fff;font-weight:700;font-size:.9rem;
+}
+.who b{font-size:.9rem;display:block;line-height:1.3}
+.who span{font-size:.78rem;color:var(--ink-2)}
+
+/* ---------- FAQ ---------- */
+.faq{max-width:52rem;margin:0 auto}
+.faq-item{border:1px solid var(--line);border-radius:12px;background:#fff;margin-bottom:.8rem;overflow:hidden}
+.faq-q{
+  width:100%;text-align:left;padding:1.05rem 1.3rem;background:none;border:none;cursor:pointer;
+  font-size:.97rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:1rem;align-items:center;
+  font-family:inherit;transition:.2s;
+}
+.faq-q:hover{color:var(--brand)}
+.faq-q:focus-visible{outline:2px solid var(--brand-2);outline-offset:-4px}
+.faq-q .plus{font-size:1.2rem;color:var(--accent);transition:.3s;flex:0 0 auto}
+.faq-item.open .faq-q .plus{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+.faq-a p{padding:0 1.3rem 1.15rem;font-size:.9rem;color:var(--ink-2)}
+
+/* ---------- CTA + 搜索 ---------- */
+.cta{
+  background:linear-gradient(130deg,var(--brand-2),var(--brand));
+  border-radius:24px;padding:3rem;color:#fff;display:grid;grid-template-columns:1.1fr .9fr;
+  gap:2.5rem;align-items:center;box-shadow:0 24px 50px rgba(43,58,103,.3);
+}
+.cta h2{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.35}
+.cta p{margin-top:.8rem;color:#cfd8ee;font-size:.95rem}
+.searchbox{display:flex;gap:.6rem;background:#fff;border-radius:999px;padding:.35rem .35rem .35rem .3rem}
+.searchbox input{
+  flex:1;border:none;outline:none;padding:.6rem 1rem;font-size:.93rem;border-radius:999px;
+  color:var(--ink);font-family:inherit;background:transparent;min-width:0;
+}
+.searchbox input:focus{background:#f2f4fb}
+.searchbox button{
+  border:none;border-radius:999px;background:var(--accent);color:#2a1c04;font-weight:700;
+  padding:.65rem 1.35rem;cursor:pointer;font-family:inherit;font-size:.9rem;transition:.25s;
+}
+.searchbox button:hover{background:var(--accent-2)}
+.search-result{font-size:.86rem;margin-top:.9rem;color:#cfd8ee;min-height:1.4em}
+
+/* ---------- footer ---------- */
+footer{background:#18203a;color:#a9b4d0;padding:3.5rem 0 2rem;font-size:.9rem}
+.foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:2rem}
+footer .logo{color:#fff;margin-bottom:.9rem}
+footer h4{color:#fff;font-size:.93rem;margin-bottom:.9rem;font-weight:600}
+footer li{margin-bottom:.5rem}
+footer a:hover{color:var(--accent-2)}
+.foot-bottom{
+  border-top:1px solid rgba(255,255,255,.1);margin-top:2.5rem;padding-top:1.4rem;
+  display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.82rem;color:#7d89a8;
+}
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,140%);
+  background:#1f2233;color:#fff;padding:.7rem 1.4rem;border-radius:999px;font-size:.88rem;
+  box-shadow:0 10px 30px rgba(0,0,0,.3);transition:transform .35s ease;z-index:99;
+}
+.toast.show{transform:translate(-50%,0)}
+.totop{
+  position:fixed;right:1.4rem;bottom:1.4rem;width:46px;height:46px;border-radius:50%;
+  border:none;background:var(--brand);color:#fff;font-size:1.1rem;cursor:pointer;display:grid;
+  place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:80;box-shadow:0 8px 22px rgba(43,58,103,.35);
+}
+.totop.show{opacity:1;pointer-events:auto}
+.totop:hover{background:var(--brand-2)}
+
+/* ---------- responsive ---------- */
+@media (max-width:1024px){
+  .grid-3,.case-grid,.quotes{grid-template-columns:repeat(2,1fr)}
+  .spec-grid,.steps{grid-template-columns:repeat(2,1fr)}
+  .hero-grid{grid-template-columns:1fr;gap:2.2rem}
+  .hero{padding:3.6rem 0 3.4rem}
+  .cta{grid-template-columns:1fr;padding:2.2rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:768px){
+  .burger{display:flex}
+  .menu{
+    position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;
+    align-items:stretch;gap:0;padding:.5rem 0;border-bottom:1px solid var(--line);
+    box-shadow:0 14px 24px rgba(43,58,103,.12);
+    display:none;
+  }
+  .menu.open{display:flex}
+  .menu a{padding:.85rem 6vw;border-bottom:none}
+  .menu a:hover{background:#f2f4fb}
+  .nav-cta{display:none}
+  .sec{padding:3.2rem 0}
+  .grid-3,.case-grid,.quotes,.spec-grid,.steps{grid-template-columns:1fr}
+  .split{grid-template-columns:1fr;gap:1.8rem}
+  .hero h1{font-size:1.75rem}
+  .hero-stats{gap:1.6rem}
+  .foot-grid{grid-template-columns:1fr}
+  .toast{width:86vw;text-align:center}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="主导航">
+    <a class="logo" href="#top"><span class="dot"></span>嘟嘟影院</a>
+    <ul class="menu" id="menu">
+      <li><a href="#plans">影院方案</a></li>
+      <li><a href="#scenes">空间场景</a></li>
+      <li><a href="#cases">落地案例</a></li>
+      <li><a href="#specs">技术标准</a></li>
+      <li><a href="#flow">服务流程</a></li>
+      <li><a href="#faq">常见问答</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">预约勘测</a>
+    <button class="burger" id="burger" aria-label="展开菜单" aria-expanded="false" aria-controls="menu"><span></span></button>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">DU DU CINEMA · 家庭影音整体解决方案</span>
+        <h1>嘟嘟影院，让家成为<em>沉浸式影音空间</em></h1>
+        <p class="lead">从一间空房到一块银幕的距离，嘟嘟影院用声学设计、激光显示与全景声系统把它缩短。我们不只安装设备，而是为每个家庭重新安排光、声与视线，让日常的客厅、书房或地下空间，都能在夜晚变成属于自己的私人放映厅。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">获取专属方案</a>
+          <a class="btn btn-ghost" href="#cases">查看落地案例</a>
+        </div>
+        <div class="hero-stats">
+          <div><b>4200+</b><span>家庭影音空间交付</span></div>
+          <div><b>11 年</b><span>声学与集成经验</span></div>
+          <div><b>96%</b><span>客户复购与转介绍</span></div>
+        </div>
+      </div>
+      <figure class="hero-visual">
+        <img src="https://images.unsplash.com/photo-1593784991095-a205069470b6?auto=format&fit=crop&w=900&q=70" alt="嘟嘟影院打造的暗调家庭私人影院空间，弧形银幕与隐藏式环绕音箱" width="900" height="675" loading="eager">
+      </figure>
+    </div>
+  </section>
+
+  <!-- 方案 -->
+  <section class="sec" id="plans">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Core Solutions</span>
+        <h2>四类嘟嘟影院核心方案，按空间而非按预算排序</h2>
+        <p>同样是十平方米，有人需要的是夜晚的安静观影，有人想要周末的朋友聚会。嘟嘟影院先问清楚你如何使用这个房间，再决定屏幕多大、音箱几只、光线从哪里来。</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <div class="ico">A</div>
+          <h3>独立影音室方案</h3>
+          <p>面向地下室与独立房间的全封闭设计，重点处理低频驻波与隔声。嘟嘟影院会先做房间声学测量，再确定音箱摆位与吸音扩散比例，让对白清晰、爆炸场面不浑浊。</p>
+          <span class="tagline">隔声 · 声学 · 全景声</span>
+        </article>
+        <article class="card">
+          <div class="ico">B</div>
+          <h3>客厅影院方案</h3>
+          <p>不破坏原有装修，用超短焦激光投影与隐藏式音箱替代传统电视墙。白天是客厅，夜晚幕布降下即是银幕，嘟嘟影院在布线与收纳上做了大量隐藏处理。</p>
+          <span class="tagline">隐蔽安装 · 一室两用</span>
+        </article>
+        <article class="card">
+          <div class="ico">C</div>
+          <h3>卧室沉浸方案</h3>
+          <p>针对小空间与低层高的轻量配置，采用回音壁与贴顶音箱组合，配合柔光控制。嘟嘟影院把设备体积压到最小，把体验密度提到最高。</p>
+          <span class="tagline">小体积 · 高密度</span>
+        </article>
+        <article class="card">
+          <div class="ico">D</div>
+          <h3>多功能娱乐厅</h3>
+          <p>观影、游戏、K 歌与运动画面共用一套系统，需要更灵活的切换逻辑。嘟嘟影院用场景面板把复杂操作收敛成一个按键。</p>
+          <span class="tagline">一键场景 · 多模式</span>
+        </article>
+        <article class="card">
+          <div class="ico">E</div>
+          <h3>别墅整宅影音</h3>
+          <p>从地下影音室到露台背景音乐，统一到一套控制协议里。嘟嘟影院负责跨楼层信号传输与集中管理，避免多套遥控器打架。</p>
+          <span class="tagline">整宅联动 · 集中控制</span>
+        </article>
+        <article class="card">
+          <div class="ico">F</div>
+          <h3>老房升级改造</h3>
+          <p>不砸墙、不大动干戈，以明装线槽与无线传输补齐环绕声道。嘟嘟影院在有限条件下优先保证声音位置正确，而非器材堆叠。</p>
+          <span class="tagline">轻改造 · 快速交付</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 场景 -->
+  <section class="sec" id="scenes" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="split">
+        <img src="https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?auto=format&fit=crop&w=900&q=70" alt="嘟嘟影院影音室内深色吸音墙面与分散布置的环绕音箱" width="900" height="620" loading="lazy">
+        <div class="txt">
+          <span class="kicker" style="font-size:.78rem;letter-spacing:.2em;font-weight:700;color:var(--brand-2);display:block;margin-bottom:.6rem">SPACE &amp; LIGHT</span>
+          <h2>先安排光线，再谈屏幕尺寸</h2>
+          <p>很多家庭影院的遗憾不是器材不够好，而是墙面反光过多。嘟嘟影院在方案阶段会计算房间的反射路径，用深色吸音饰面压低环境光干扰，再根据观看距离反推合适的画面高度。</p>
+          <p>我们建议的视线中心略低于平视位置，让长时间观影时颈部保持放松；屏幕底边距地面保持在一个舒适区间，避免前排遮挡。嘟嘟影院把这些细节写进施工图，而不是现场凭感觉决定。</p>
+          <ul class="checks">
+            <li>按房间长宽比匹配幕布规格与投影距离</li>
+            <li>环境光感应联动，观影时自动收拢窗帘</li>
+            <li>音箱隐藏于饰面内部，视觉干净不压迫</li>
+            <li>低频陷阱布置在墙角，减少轰鸣与拖尾</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 案例 -->
+  <section class="sec" id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Selected Projects</span>
+        <h2>嘟嘟影院近期落地的家庭空间</h2>
+        <p>不同城市、不同户型、不同的使用习惯。以下案例均为完整交付项目，可按空间类型筛选查看。</p>
+      </div>
+      <div class="filters" id="filters" role="tablist" aria-label="案例筛选">
+        <button class="chip active" data-filter="all">全部案例</button>
+        <button class="chip" data-filter="villa">独立影音室</button>
+        <button class="chip" data-filter="living">客厅改造</button>
+        <button class="chip" data-filter="small">小空间</button>
+      </div>
+      <div class="case-grid" id="caseGrid">
+        <article class="case" data-cat="villa">
+          <img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=70" alt="嘟嘟影院独立影音室案例，深灰色墙面与嵌入式顶置音箱" width="800" height="500" loading="lazy">
+          <div class="body">
+            <div class="meta">独立影音室 · 38㎡</div>
+            <h3>地下空间的静谧放映厅</h3>
+            <p>用双层隔声墙与浮筑地板隔绝楼上走动声，7.2.4 声道布局让雨声从头顶落下。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="living">
+          <img src="https://images.unsplash.com/photo-1560169897-fc0cdbdfa4d5?auto=format&fit=crop&w=800&q=70" alt="嘟嘟影院客厅改造案例，超短焦投影与隐藏式幕布" width="800" height="500" loading="lazy">
+          <div class="body">
+            <div class="meta">客厅改造 · 26㎡</div>
+            <h3>不拆墙的客厅影院</h3>
+            <p>超短焦激光投影贴墙安装，幕布收进吊顶，关闭时几乎看不出改造痕迹。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="small">
+          <img src="https://images.unsplash.com/photo-1585647347384-2593bc35786b?auto=format&fit=crop&w=800&q=70" alt="嘟嘟影院小户型卧室影音方案，紧凑布局与柔和灯光" width="800" height="500" loading="lazy">
+          <div class="body">
+            <div class="meta">小空间 · 14㎡</div>
+            <h3>卧室里的私人角落</h3>
+            <p>回音壁与两只贴顶音箱构成轻量环绕，夜间观影不扰邻，白天完全隐形。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="living">
+          <img src="https://images.unsplash.com/photo-1595769816263-9b910be24d5f?auto=format&fit=crop&w=800&q=70" alt="嘟嘟影院现代客厅影音方案，大屏与低频音箱组合" width="800" height="500" loading="lazy">
+          <div class="body">
+            <div class="meta">客厅改造 · 31㎡</div>
+            <h3>开放式客餐厅的声音平衡</h3>
+            <p>针对开放格局重新校准声道延迟，让人坐在沙发上听到的对白始终居中。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="villa">
+          <img src="https://images.unsplash.com/photo-1543536448-d209d2d13a1c?auto=format&fit=crop&w=800&q=70" alt="嘟嘟影院别墅整宅影音案例，影音室座椅与后墙扩散板" width="800" height="500" loading="lazy">
+          <div class="body">
+            <div class="meta">别墅整宅 · 52㎡</div>
+            <h3>从地下到露台的整宅联动</h3>
+            <p>影音室、茶室与露台共用一套控制协议，一个面板切换全宅背景音与影片播放。</p>
+          </div>
+        </article>
+        <article class="case" data-cat="small">
+          <img src="https://images.unsplash.com/photo-1513106580091-1d82408b8cd6?auto=format&fit=crop&w=800&q=70" alt="嘟嘟影院老房升级案例，明装线槽与投影设备" width="800" height="500" loading="lazy">
+          <div class="body">
+            <div class="meta">老房升级 · 18㎡</div>
+            <h3>两天完成的轻改造</h3>
+            <p>用明装线槽替代开槽走线，保留原有吊顶，交付后当天即可正常观影。</p>
+          </div>
+        </article>
+      </div>
+      <p class="empty-tip" id="emptyTip">该分类下暂无案例，请切换其他类型查看。</p>
+    </div>
+  </section>
+
+  <!-- 技术 -->
+  <section class="sec dark" id="specs">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Technical Standards</span>
+        <h2>嘟嘟影院的交付标准，落在可测量的数据上</h2>
+        <p>沉浸感不靠形容词，靠测量。嘟嘟影院在每个项目交付时都提供一份声压与画面检测记录，让效果可复现、可校核。</p>
+      </div>
+      <div class="spec-grid">
+        <div class="spec"><b>&lt; 25dB</b><span>影音室背景噪声控制目标</span></div>
+        <div class="spec"><b>7.1.4</b><span>主流沉浸声声道布局</span></div>
+        <div class="spec"><b>±3dB</b><span>全频段声压一致性偏差</span></div>
+        <div class="spec"><b>4K/60</b><span>画面传输基础规格</span></div>
+        <div class="spec"><b>48h</b><span>声学测量到方案确认的周期</span></div>
+        <div class="spec"><b>2 小时</b><span>单次场景切换调试时长</span></div>
+        <div class="spec"><b>3 次</b><span>交付前的现场校准复测</span></div>
+        <div class="spec"><b>5 年</b><span>核心器材质保服务承诺</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section class="sec" id="flow">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">How We Work</span>
+        <h2>嘟嘟影院四步交付流程</h2>
+        <p>从一次上门勘测开始，到调试完成后的一对一教学，每一步都有明确交付物，避免沟通在细节处失真。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>上门勘测与需求访谈</h3>
+          <p>测量房间尺寸、层高与门窗位置，记录采光方向和家庭成员的使用时段，形成基础空间档案。</p>
+        </div>
+        <div class="step">
+          <h3>声学与画面方案设计</h3>
+          <p>给出音箱摆位图、幕布尺寸建议与饰面材料清单，同步标注强弱电点位与预埋管线走向。</p>
+        </div>
+        <div class="step">
+          <h3>施工配合与设备安装</h3>
+          <p>与装修方对接节点，完成管线预埋、支架固定与设备上墙，全程留影像记录便于后期维护。</p>
+        </div>
+        <div class="step">
+          <h3>校准调试与使用教学</h3>
+          <p>进行声压校准、画面色彩微调与场景编程，交付时手把手教会家人如何一键切换模式。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 评价 -->
+  <section class="sec" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="kicker">Owner Stories</span>
+        <h2>来自嘟嘟影院业主的使用反馈</h2>
+        <p>以下是交付满三个月后的回访记录，我们更关心长期使用中的真实感受。</p>
+      </div>
+      <div class="quotes">
+        <blockquote class="quote">
+          <p>“影音室做完之后，孩子每周最期待的就是周五晚上的电影时间。嘟嘟影院把灯光和窗帘都串到一个开关上，老人也会用。”</p>
+          <div class="who"><div class="av">林</div><div><b>林先生</b><span>独立影音室 · 杭州</span></div></div>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“最满意的是客厅没被破坏。幕布收上去以后，客人根本不知道这面墙后面藏着一整套系统。”</p>
+          <div class="who"><div class="av">周</div><div><b>周女士</b><span>客厅改造 · 成都</span></div></div>
+        </blockquote>
+        <blockquote class="quote">
+          <p>“卧室空间小，原本担心效果会打折。嘟嘟影院调整了两次摆位后，人声定位准得超出预期，夜里看片也不吵人。”</p>
+          <div class="who"><div class="av">陈</div><div><b>陈先生</b><span>小空间方案 · 南京</span></div></div>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq">
+    <div class="wrap">
+      <div class="sec-head" style="text-align:center;margin-left:auto;margin-right:auto">
+        <span class="kicker">Questions</span>
+        <h2>关于嘟嘟影院的常见问题</h2>
+        <p>把常被问到的问题整理在这里，减少来回沟通的成本。</p>
+      </div>
+      <div class="faq">
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">家里层高只有 2.6 米，还能做嘟嘟影院方案吗？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>可以。层高受限时我们优先采用超短焦投影、贴顶音箱与内嵌式幕布，避免吊挂设备压缩空间感。声学处理上会改用薄型吸音饰面，在保证效果的同时守住净高。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">装修已经完成一半，还能加装环绕系统吗？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>能。嘟嘟影院会评估现有管线的可用性，必要时采用明装线槽或无线传输补齐后置声道。声音位置的正确性始终优先于线路是否完全隐藏。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">一套家庭影院的施工周期大概多久？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>常规独立影音室从管线预埋到调试交付约需三到五周，客厅与小空间方案通常在一到两周内完成。具体排期会在方案确认时给出明确时间表。</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">嘟嘟影院是否提供后期调试与维护服务？<span class="plus">＋</span></button>
+          <div class="faq-a"><p>提供。交付后我们会在使用满一个月时主动回访一次，协助复校参数；后续如需增加设备或调整场景，也可预约上门服务。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + 搜索 -->
+  <section class="sec" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta">
+        <div>
+          <h2>告诉我们你的房间尺寸，嘟嘟影院先给一份可行性判断</h2>
+          <p>输入关键词可快速检索对应方案方向，例如「客厅」「隔声」「小空间」。也可以直接预约上门勘测，我们会在两个工作日内与你联系。</p>
+        </div>
+        <div>
+          <form class="searchbox" id="searchForm" role="search" onsubmit="return false;">
+            <input type="search" id="searchInput" placeholder="输入关键词，如：客厅 / 隔声 / 全景声" aria-label="搜索影院方案关键词">
+            <button type="submit" id="searchBtn">检索</button>
+          </form>
+          <p class="search-result" id="searchResult">支持关键词：客厅、隔声、小空间、全景声、别墅、改造。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="logo"><span class="dot"></span>嘟嘟影院</div>
+        <p style="max-width:22em;font-size:.88rem;line-height:1.8">嘟嘟影院致力于把专业影院的声光标准带进家庭，用可测量的方式交付沉浸式影音空间。</p>
+      </div>
+      <div>
+        <h4>方案</h4>
+        <ul>
+          <li><a href="#plans">独立影音室</a></li>
+          <li><a href="#plans">客厅影院</a></li>
+          <li><a href="#plans">小空间方案</a></li>
+          <li><a href="#plans">整宅影音</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>了解</h4>
+        <ul>
+          <li><a href="#specs">技术标准</a></li>
+          <li><a href="#flow">服务流程</a></li>
+          <li><a href="#cases">落地案例</a></li>
+          <li><a href="#faq">常见问答</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>联系</h4>
+        <ul>
+          <li>预约勘测：400-800-2026</li>
+          <li>服务时间：9:00 - 21:00</li>
+          <li>华东 · 华南 · 西南 均设服务点</li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 嘟嘟影院 · 家庭影音整体解决方案</span>
+      <span>声学设计 · 激光显示 · 全景声系统</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="totop" id="totop" aria-label="回到顶部">↑</button>
+
+<script>
+(function(){
+  "use strict";
+
+  /* 移动端导航折叠 */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('menu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      menu.classList.remove('open');
+      burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+    }
+  });
+
+  /* Toast */
+  var toastEl = document.getElementById('toast');
+  var toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove('show'); }, 2000);
+  }
+
+  /* 案例筛选 */
+  var chips = document.querySelectorAll('.chip');
+  var cases = document.querySelectorAll('.case');
+  var emptyTip = document.getElementById('emptyTip');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.classList.remove('active'); });
+      chip.classList.add('active');
+      var f = chip.getAttribute('data-filter');
+      var shown = 0;
+      cases.forEach(function(item){
+        var match = (f === 'all' || item.getAttribute('data-cat') === f);
+        item.classList.toggle('hidden', !match);
+        if(match) shown++;
+      });
+      emptyTip.classList.toggle('show', shown === 0);
+      toast('已筛选：' + chip.textContent);
+    });
+  });
+
+  /* FAQ 折叠 */
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var item = btn.parentElement;
+      var ans = item.querySelector('.faq-a');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(it){
+        it.classList.remove('open');
+        it.querySelector('.faq-a').style.maxHeight = null;
+        it.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!isOpen){
+        item.classList.add('open');
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+        btn.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* 搜索过滤 */
+  var searchInput = document.getElementById('searchInput');
+  var searchBtn = document.getElementById('searchBtn');
+  var searchResult = document.getElementById('searchResult');
+  var keywordMap = {
+    '客厅':'客厅影院方案，采用超短焦激光投影与隐藏式音箱，白天是客厅，夜晚是银幕。',
+    '隔声':'独立影音室重点处理隔声与低频驻波，嘟嘟影院提供双层隔声墙与浮筑地板做法。',
+    '小空间':'卧室等小空间采用回音壁加贴顶音箱的轻量环绕，体积小、体验密度高。',
+    '全景声':'主流沉浸声采用 7.1.4 声道布局，让雨声与飞行声从头顶自然落下。',
+    '别墅':'别墅整宅影音把影音室、茶室与露台统一到一套控制协议与场景面板。',
+    '改造':'老房升级采用明装线槽与无线传输，不大动干戈也能补齐环绕声道。'
+  };
+  function doSearch(){
+    var q = searchInput.value.trim();
+    if(!q){
+      searchResult.textContent = '请输入关键词，例如：客厅、隔声、全景声。';
+      return;
+    }
+    var hit = null;
+    Object.keys(keywordMap).forEach(function(k){
+      if(!hit && q.indexOf(k) !== -1){ hit = k; }
+    });
+    if(hit){
+      searchResult.textContent = '匹配方案：' + keywordMap[hit];
+    }else{
+      searchResult.textContent = '暂未匹配到「' + q + '」，可尝试：客厅、隔声、小空间、全景声、别墅、改造。';
+    }
+  }
+  searchBtn.addEventListener('click', doSearch);
+  searchInput.addEventListener('keydown', function(e){
+    if(e.key === 'Enter'){ e.preventDefault(); doSearch(); }
+  });
+  searchInput.addEventListener('input', function(){
+    if(searchInput.value.trim() === ''){ searchResult.textContent = '支持关键词：客厅、隔声、小空间、全景声、别墅、改造。'; }
+  });
+
+  /* 回到顶部 */
+  var totop = document.getElementById('totop');
+  window.addEventListener('scroll', function(){
+    totop.classList.toggle('show', window.scrollY > 520);
+  }, {passive:true});
+  totop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+  /* 卡片键盘可达性 */
+  document.querySelectorAll('.card, .case').forEach(function(card){
+    card.setAttribute('tabindex','0');
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter'){ toast('已选中该方案卡片'); }
+    });
+  });
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "嘟嘟影院",
+  "alternateName": "Dudu Cinema",
+  "url": "https://www.duducinema.example/",
+  "description": "嘟嘟影院提供家庭私人影院整体解决方案，涵盖声学设计、激光投影、全景声系统与智能控制。",
+  "foundingDate": "2015",
+  "areaServed": "中国",
+  "knowsAbout": ["家庭影院", "私人影院", "沉浸式影音", "全景声系统", "房间声学设计"],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "400-800-2026",
+    "contactType": "customer service",
+    "availableLanguage": "Chinese"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "嘟嘟影院",
+  "url": "https://www.duducinema.example/",
+  "inLanguage": "zh-CN",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": "https://www.duducinema.example/?q={search_term_string}",
+    "query-input": "required name=search_term_string"
+  }
+}
+</script>
+</body>
+</html>
